@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe Game</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="title">
+      <h1>Tic Tac Toe</h1>
+    </div>
+    <div class="players">
+      <p id="status">Player <span>X</span> turn</p>
+    </div>
+    <div class="players-point">
+      <span id="xPoint" class="point active1">X<span class="colon">:</span> <span class="xPointNum">0</span></span>
+      <span id="oPoint" class="point active2">O<span class="colon">:</span> <span class="oPointNum">0</span></span>
+    </div>
+
+    <div class="game-cell">
+
+      <div id="winLine" class="win-line"></div>
+
+      <div class="cell"><h2></h2></div>
+      <div class="cell"><h2></h2></div>
+      <div class="cell"><h2></h2></div>
+      <div class="cell"><h2></h2></div>
+      <div class="cell"><h2></h2></div>
+      <div class="cell"><h2></h2></div>
+      <div class="cell"><h2></h2></div>
+      <div class="cell"><h2></h2></div>
+      <div class="cell"><h2></h2></div>
+    </div>
+
+
+    <div class="btn">
+      <button id="restart" onclick="restartGame()">Restart Game</button>
+      <button id="playAgain" onclick="playAgain()">Play Again</button>
+    </div>
+
+  </div>
+
+
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>

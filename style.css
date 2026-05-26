@@ -1,0 +1,332 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(90deg, rgb(89, 179, 247) 0%, rgb(18, 205, 243) 100%);
+  position: relative;
+}
+
+.title {
+  padding: 10px;
+}
+
+.title h1 {
+  font-size: 3.5rem;
+  font-family: Verdana, Geneva, Tahoma, sans-serif
+}
+
+.players {
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.players p {
+  font-size: 22px;
+}
+
+.players p span {
+  color: #fcfafa;
+  font-size: 22px;
+}
+
+.players-point {
+  display: flex;
+  padding: 12px;
+  margin-bottom: 10px;
+  gap: 20px;
+}
+
+.players-point span {
+  font-size: 18px;
+  font-family: sans-serif;
+  font-weight: 600;
+}
+
+.point {
+  height: 40px;
+  width: 100px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #f2f9f1;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.point::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  height: 20px;
+  width: 70%;
+  border-radius: 12px;
+  background: #020202;
+  transition: left .5s;
+  z-index: -1;
+}
+
+.point:nth-child(1)::before {
+  transition: right .5s;
+  right: -100%
+}
+
+.point:nth-child(2)::before {
+  left: 15px;
+}
+
+.point.active2::before {
+  left: -100%
+}
+
+.point.active1::before {
+  right: 15px;
+}
+
+.colon {
+  margin-bottom: 4px;
+  margin-right: 20px;
+}
+
+
+.game-cell {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(130px, 1fr));
+  column-gap: 40px;
+  row-gap: 20px;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.win-line {
+  position: absolute;
+  background: #393e46;
+  border-radius: 10px;
+  height: 5px;
+  width: 0px;
+
+  transition:
+    width .4s ease,
+    transform .4s ease,
+    top .4s ease,
+    left .4s ease;
+}
+
+.row1 {
+  top: 60px;
+  left: 0px;
+  animation: lineGrow .4s forwards;
+}
+
+.row2 {
+  top: 210px;
+  left: 0px;
+  animation: lineGrow .4s forwards;
+}
+
+.row3 {
+  bottom: 63px;
+  left: 0px;
+  animation: lineGrow .4s forwards;
+}
+
+
+@keyframes lineGrow {
+
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+
+}
+
+
+.col1 {
+  top: 0;
+  left: 62px;
+  animation: heightGrow .4s forwards;
+}
+
+.col2 {
+  top: 0;
+  left: 230px;
+  animation: heightGrow .4s forwards;
+}
+
+.col3 {
+  top: 0;
+  right: 62px;
+  animation: heightGrow .4s forwards;
+}
+
+.diag1 {
+  top: -100px;
+  left: 233px;
+  transform: rotate(312deg);
+  animation: heightGrow2 0s forwards;
+  transition: height;
+}
+
+.diag2 {
+  top: -100px;
+  left: 233px;
+  transform: rotate(228deg);
+  animation: heightGrow2 0s forwards;
+  transition: height;
+}
+
+
+@keyframes heightGrow2 {
+
+  from {
+    height: 0px;
+    width: 0;
+  }
+
+  to {
+    height: 625px;
+    width: 5px;
+  }
+
+}
+
+
+@keyframes heightGrow {
+
+  from {
+    height: 0;
+    width: 0;
+  }
+
+  to {
+    height: 100%;
+    width: 5px;
+  }
+
+}
+
+
+.cell {
+  height: 130px;
+  width: 130px;
+  border-radius: 7px;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cell h2 {
+  font-family: sans-serif;
+  font-size: 5.5rem;
+  color: #393e46;
+}
+
+
+
+
+.game-over {
+  position: absolute;
+  bottom: 12%;
+}
+
+.btn {
+  position: absolute;
+  bottom: 12%;
+  display: flex;
+  gap: 50px;
+}
+
+.btn button {
+  padding: 10px 12px;
+  font-size: 1.2rem;
+  font-family: sans-serif;
+  font-weight: 600;
+  border: none;
+  border-radius: 7px;
+  background: #f0f0f0;
+  color: #22c3e0;
+  cursor: pointer;
+}
+
+.btn button:hover {
+  background: #181919;
+}
+
+
+@media (max-width: 1024px) {
+
+  .game-cell {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(100px, 1fr));
+  }
+
+  .cell {
+    height: 100px;
+    width: 100px;
+  }
+
+  
+.row1 {
+  top: 44px;
+}
+
+.row2 {
+  top: 163px;
+}
+
+.row3 {
+  bottom: 53px;
+}
+
+.col1 {
+  left: 49px;
+}
+
+.col2 {
+  left: 187px;
+}
+
+.col3 {
+  right: 49px;
+}
+
+.diag1 {
+  top: -100px;
+  left: 233px;
+}
+
+.diag2 {
+  top: -188px;
+  left: 228px;
+}
+
+
+  .btn {
+    bottom: 2%;
+  }
+}
